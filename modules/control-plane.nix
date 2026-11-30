@@ -6,7 +6,6 @@ let
   pods6 = "fd73:7ab4:1c90:100::/56";
   services4 = "10.96.0.0/16";
   services6 = "fd73:7ab4:1c90:200::/112";
-  calicoVersion = "v3.30.2";
 in
 {
   # Experimental lab configuration: build and inspect before activation.

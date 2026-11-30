@@ -1,0 +1,6 @@
+/result
+/result-*
+/secrets/
+*.secret
+*-key.pem
+id_isw
