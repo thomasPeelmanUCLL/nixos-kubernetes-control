@@ -36,6 +36,14 @@ in
       runtimeConfig = "";
       allowPrivileged = true;
       extraSANs = [ "k8s-control-1" node4 node6 "fd73:7ab4:1c90:200::1" ];
+
+      extraOpts = lib.concatStringsSep " " [
+        "--requestheader-client-ca-file=/var/lib/kubernetes/secrets/ca.pem"
+        "--requestheader-allowed-names=front-proxy-client"
+        "--requestheader-username-headers=X-Remote-User"
+        "--requestheader-group-headers=X-Remote-Group"
+        "--requestheader-extra-headers-prefix=X-Remote-Extra-"
+      ];
     };
 
     controllerManager.extraOpts = "--service-cluster-ip-range=${services4},${services6} --node-cidr-mask-size-ipv4=24 --node-cidr-mask-size-ipv6=64";
