@@ -6,7 +6,6 @@ let
   pods6 = "fd73:7ab4:1c90:100::/56";
   services4 = "10.96.0.0/16";
   services6 = "fd73:7ab4:1c90:200::/112";
-  calicoVersion = "v3.30.2";
 in
 {
   # Experimental lab configuration: build and inspect before activation.
@@ -37,6 +36,14 @@ in
       runtimeConfig = "";
       allowPrivileged = true;
       extraSANs = [ "k8s-control-1" node4 node6 "fd73:7ab4:1c90:200::1" ];
+
+      extraOpts = lib.concatStringsSep " " [
+        "--requestheader-client-ca-file=/var/lib/kubernetes/secrets/ca.pem"
+        "--requestheader-allowed-names=front-proxy-client"
+        "--requestheader-username-headers=X-Remote-User"
+        "--requestheader-group-headers=X-Remote-Group"
+        "--requestheader-extra-headers-prefix=X-Remote-Extra-"
+      ];
     };
 
     controllerManager.extraOpts = "--service-cluster-ip-range=${services4},${services6} --node-cidr-mask-size-ipv4=24 --node-cidr-mask-size-ipv6=64";

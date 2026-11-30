@@ -2,7 +2,11 @@
 
 Declarative native Kubernetes control-plane configuration for the verified two-node CloudStack lab. This is a machine-specific deployment repository, not a generic template.
 
-## Verified on 2026-11-13
+## Status
+
+The checks below were made on 2026-11-13 with **Flannel** as the CNI, at control revision `2584895e5a69d32b87e3bf7baa15c857f8915613`. The repository has since moved to **Calico VXLAN** (IPv4 pod pool only). The Calico setup has not been re-verified, and IPv6 pod networking is not configured or validated under Calico. Treat the results as historical until they are repeated.
+
+## Verified on 2026-11-13 (Flannel)
 
 - Control: `k8s-control-1`, private IPv4 `10.1.1.237`, interface `ens3`.
 - Worker: `k8s-worker-1`, private IPv4 `10.1.1.71`.

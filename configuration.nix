@@ -5,8 +5,9 @@
     ./modules/base.nix
     ./modules/control-plane.nix
     ./modules/calico.nix
-    ./modules/flannel-rbac.nix
     ./modules/pod-api-access.nix
+    ./modules/worker-firewall.nix
+    ./modules/worker-hostname.nix
   ];
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";

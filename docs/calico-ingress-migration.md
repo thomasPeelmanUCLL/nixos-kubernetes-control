@@ -36,17 +36,16 @@ kubectl get networkpolicy -A
 Run this on the control node from a clean checkout of the selected revision:
 
 ```sh
-export CALICO_VERSION=v3.30.2
-sudo ./scripts/install-calico.sh
+sudo ./scripts/apply-calico.sh
 ```
 
-The script requires an explicit `CALICO_VERSION`, validates that the manifest URL is reachable, and applies the Calico operator and Installation resource. Review the downloaded manifest before applying it. Do not disable TLS verification.
+The script applies only the Git-tracked, pinned manifest `manifests/calico/calico-v3.30.2-vxlan.yaml` after an explicit `APPLY-CALICO` confirmation. The earlier operator-based `install-calico.sh` was removed because it conflicts with the manifest install. Review the manifest before applying it.
 
 After installation, wait for readiness:
 
 ```sh
-kubectl -n calico-system wait --for=condition=Available deployment --all --timeout=300s
-kubectl get pods -n calico-system -o wide
+kubectl -n kube-system rollout status daemonset/calico-node --timeout=300s
+kubectl -n kube-system get pods -l k8s-app=calico-node -o wide
 kubectl get nodes -o wide
 ```
 
