@@ -4,7 +4,15 @@ Declarative native Kubernetes control-plane configuration for the verified two-n
 
 ## Status
 
-The checks below were made on 2026-11-13 with **Flannel** as the CNI, at control revision `2584895e5a69d32b87e3bf7baa15c857f8915613`. The repository has since moved to **Calico VXLAN** (IPv4 pod pool only). The Calico setup has not been re-verified, and IPv6 pod networking is not configured or validated under Calico. Treat the results as historical until they are repeated.
+The repository uses **Calico VXLAN** (IPv4 pod pool 10.244.0.0/16, natOutgoing true, vxlanMode Always, ipipMode Never, UDP 4789, MTU 1450). IPv6 pod networking is not configured or validated under Calico.
+
+**Calico re-verified 2026-12-02** with control `main` at `39ca515f4f1d81177bcdd203ba8333669cd11c47` and worker `main` at `59fa1d00fd879ed0798d0a867dba1e5ad14f4d4c`:
+
+- Fresh pods on k8s-worker-1 use eth0 as the default interface and reach the API server (10.1.1.237:6443) and the service IP (10.96.0.1:443). 5 of 5 pods passed after the worker rebuild, and 1 of 1 after a reboot of both nodes.
+- calico-node and calico-kube-controllers were Running after the reboot of both nodes.
+- Not re-tested on 2026-12-02: pods on the control node reaching the API server through the host firewall, and IPv6.
+
+The Flannel results below were made on 2026-11-13 at control revision `2584895e5a69d32b87e3bf7baa15c857f8915613` and are historical.
 
 ## Verified on 2026-11-13 (Flannel)
 
@@ -31,4 +39,4 @@ Run these inside the intended repository checkout on the control node. Do not re
 
 ## Security and scope
 
-Keep enrollment tokens, private keys, and generated certificates outside Git and the Nix store. Never disable store-signature or TLS verification to speed deployment. This is a tested lab configuration, not a production-hardening or high-availability design. No reboot recovery test was performed during this session.
+Keep enrollment tokens, private keys, and generated certificates outside Git and the Nix store. Never disable store-signature or TLS verification to speed deployment. This is a tested lab configuration, not a production-hardening or high-availability design. A reboot of both nodes was tested on 2026-12-02 with Calico; production hardening was not validated.
